@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management Live - Reporting Dashboard</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- DataTables CSS -->
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-hospital-alt"></i>
+                    <span>EN</span>
+                </div>
+                <span class="logo-text">Management Live</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <div class="nav-item">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-filter"></i>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-procedures"></i>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-clipboard"></i>
+                </div>
+                <div class="nav-item active">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-globe"></i>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                <div class="header-center">
+                    <h1 class="page-title">management</h1>
+                </div>
+                <div class="header-right">
+                    <button class="header-btn">
+                        <i class="fas fa-home"></i> Home
+                    </button>
+                    <button class="header-btn">
+                        <i class="fas fa-user-check"></i> Admissions
+                    </button>
+                    <button class="header-btn user-profile">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Left Panel - Key Metrics -->
+                <div class="left-panel">
+                    <div class="key-metrics-header">
+                        <h3>Key Metrics</h3>
+                    </div>
+                    
+                    <div class="metrics-section">
+                        <div class="metric-card">
+                            <div class="metric-description">Queue to Registration</div>
+                            <div class="metric-name">Registration Time</div>
+                            <div class="metric-value red" id="registrationTime">02:34</div>
+                            <i class="fas fa-info-circle metric-icon"></i>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-description">Registration to Triage</div>
+                            <div class="metric-name">Time to Triage</div>
+                            <div class="metric-value green" id="triageTime">00:34</div>
+                            <i class="fas fa-info-circle metric-icon"></i>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-description">Triage to Consult</div>
+                            <div class="metric-name">Time to Consult</div>
+                            <div class="metric-value green" id="consultTime">00:34</div>
+                            <i class="fas fa-info-circle metric-icon"></i>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-description">Triage End to Discharge</div>
+                            <div class="metric-name">In Zone Time</div>
+                            <div class="metric-value red" id="zoneTime">02:34</div>
+                            <i class="fas fa-info-circle metric-icon"></i>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-description">Consultation to Discharge</div>
+                            <div class="metric-name">Treatment Time</div>
+                            <div class="metric-value red" id="treatmentTime">02:34</div>
+                            <i class="fas fa-info-circle metric-icon"></i>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-description">Lab Order Request to Processing</div>
+                            <div class="metric-name">Lab Processing Time</div>
+                            <div class="metric-value red" id="labTime">02:34</div>
+                            <i class="fas fa-info-circle metric-icon"></i>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-description">Radiology Order Request to Processing</div>
+                            <div class="metric-name">Radiology Processing Time</div>
+                            <div class="metric-value red" id="radiologyTime">02:34</div>
+                            <i class="fas fa-info-circle metric-icon"></i>
+                        </div>
+
+                        <div class="metric-card ip-transfer">
+                            <div class="metric-description">UCC Discharged to IP Bed Allotment</div>
+                            <div class="metric-name">IP Transfers</div>
+                            <div class="ip-transfer-value">
+                                <i class="fas fa-procedures"></i>
+                                <span id="ipTransfers">18</span>
+                            </div>
+                            <div class="metric-value green" id="ipTransfersTime">00:34</div>
+                            <i class="fas fa-info-circle metric-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="visits-section">
+                        <div class="visits-row">
+                            <div class="visits-box">
+                                <div class="visits-label">Total Visits</div>
+                                <div class="visits-count" id="totalVisits">142</div>
+                            </div>
+                            <div class="visits-box">
+                                <div class="visits-label">Visit Time<br><span class="visits-sublabel">Registration to Discharge</span></div>
+                                <div class="visits-time red" id="visitTime">02:34</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payor-section">
+                        <div class="payor-row">
+                            <div class="payor-item">
+                                <div class="payor-icon"><i class="fas fa-shield-alt"></i></div>
+                                <div class="payor-label">Insurance</div>
+                            </div>
+                            <div class="payor-item">
+                                <div class="payor-icon"><i class="fas fa-money-bill-wave"></i></div>
+                                <div class="payor-label">Self Pay</div>
+                            </div>
+                        </div>
+                        <div class="payor-row">
+                            <div class="payor-stats">
+                                <div class="payor-count" id="insuranceCount">86</div>
+                                <div class="payor-time green" id="insuranceTime">00:34</div>
+                            </div>
+                            <div class="payor-stats">
+                                <div class="payor-count" id="selfPayCount">58</div>
+                                <div class="payor-time red" id="selfPayTime">02:34</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payor-section">
+                        <div class="payor-row">
+                            <div class="payor-item">
+                                <div class="payor-icon"><i class="fas fa-globe"></i></div>
+                                <div class="payor-label">International</div>
+                            </div>
+                            <div class="payor-item">
+                                <div class="payor-icon"><i class="fas fa-map-marker-alt"></i></div>
+                                <div class="payor-label">Local</div>
+                            </div>
+                        </div>
+                        <div class="payor-row">
+                            <div class="payor-stats">
+                                <div class="payor-count" id="internationalCount">78</div>
+                                <div class="payor-time red" id="internationalTime">02:34</div>
+                            </div>
+                            <div class="payor-stats">
+                                <div class="payor-count" id="localCount">86</div>
+                                <div class="payor-time green" id="localTime">00:34</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center Panel - Charts and Statistics -->
+                <div class="center-panel">
+                    <!-- Zone Statistics Table -->
+                    <div class="zone-statistics">
+                        <div class="zone-stats-grid">
+                            <!-- Header Row -->
+                            <div class="zone-header-cell">Zone Statistics</div>
+                            <div class="zone-badge-cell green-badge">Green Zone</div>
+                            <div class="zone-badge-cell yellow-badge">Yellow Zone</div>
+                            <div class="zone-badge-cell red-badge">Red Zone</div>
+                            
+                            <!-- Total Visits Row -->
+                            <div class="zone-label-cell">Total Visits</div>
+                            <div class="zone-data-cell green-bg">
+                                <span class="zone-number" id="greenZoneTotalVisits">0</span>
+                            </div>
+                            <div class="zone-data-cell yellow-bg">
+                                <span class="zone-number" id="yellowZoneTotalVisits">18</span>
+                            </div>
+                            <div class="zone-data-cell white-bg">
+                                <span class="zone-number" id="redZoneTotalVisits">131</span>
+                            </div>
+                            
+                            <!-- Active Row -->
+                            <div class="zone-label-cell">Active</div>
+                            <div class="zone-data-cell green-bg">
+                                <span class="zone-number" id="greenZoneActive">0</span>
+                            </div>
+                            <div class="zone-data-cell yellow-bg">
+                                <span class="zone-number" id="yellowZoneActive">24</span>
+                            </div>
+                            <div class="zone-data-cell white-bg">
+                                <span class="zone-number" id="redZoneActive">28</span>
+                            </div>
+                            
+                            <!-- Discharged Row -->
+                            <div class="zone-label-cell">Discharged</div>
+                            <div class="zone-data-cell green-bg">
+                                <span class="zone-number" id="greenZoneDischarged">0</span>
+                            </div>
+                            <div class="zone-data-cell yellow-bg">
+                                <span class="zone-number" id="yellowZoneDischarged">6</span>
+                            </div>
+                            <div class="zone-data-cell white-bg">
+                                <span class="zone-number" id="redZoneDischarged">0</span>
+                            </div>
+                            
+                            <!-- Average Triage Time Row -->
+                            <div class="zone-label-cell">Average Triage Time</div>
+                            <div class="zone-data-cell green-bg">
+                                <i class="far fa-clock"></i>
+                                <span class="zone-time-value green-text" id="greenZoneTriageTime">00:34</span>
+                            </div>
+                            <div class="zone-data-cell yellow-bg">
+                                <i class="far fa-clock"></i>
+                                <span class="zone-time-value red-text" id="yellowZoneTriageTime">02:34</span>
+                            </div>
+                            <div class="zone-data-cell white-bg">
+                                <i class="far fa-clock"></i>
+                                <span class="zone-time-value red-text" id="redZoneTriageTime">02:34</span>
+                            </div>
+                            
+                            <!-- Average Hold Time Row -->
+                            <div class="zone-label-cell">Average Hold time</div>
+                            <div class="zone-data-cell green-bg">
+                                <i class="far fa-clock"></i>
+                                <span class="zone-time-value red-text" id="greenZoneHoldTime">02:34</span>
+                            </div>
+                            <div class="zone-data-cell yellow-bg">
+                                <i class="far fa-clock"></i>
+                                <span class="zone-time-value red-text" id="yellowZoneHoldTime">02:34</span>
+                            </div>
+                            <div class="zone-data-cell white-bg">
+                                <i class="far fa-clock"></i>
+                                <span class="zone-time-value green-text" id="redZoneHoldTime">00:34</span>
+                            </div>
+                            
+                            <!-- Average Visit Time Row -->
+                            <div class="zone-label-cell">Average Visit Time</div>
+                            <div class="zone-data-cell green-bg">
+                                <i class="far fa-clock"></i>
+                                <span class="zone-time-value green-text" id="greenZoneVisitTime">00:34</span>
+                            </div>
+                            <div class="zone-data-cell yellow-bg">
+                                <i class="far fa-clock"></i>
+                                <span class="zone-time-value green-text" id="yellowZoneVisitTime">00:34</span>
+                            </div>
+                            <div class="zone-data-cell white-bg">
+                                <i class="far fa-clock"></i>
+                                <span class="zone-time-value green-text" id="redZoneVisitTime">00:34</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Triage Selector -->
+                        <div class="triage-selector">
+                            <span>Traige by</span>
+                            <select id="triageBy">
+                                <option>Interval</option>
+                                <option>Doctor</option>
+                                <option>Zone</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="charts-container">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h4>Triage by <span class="highlight">Zone</span></h4>
+                                <div class="chart-controls">
+                                    <i class="fas fa-circle"></i>
+                                    <i class="fas fa-circle"></i>
+                                    <i class="fas fa-circle"></i>
+                                    <i class="fas fa-bars"></i>
+                                    <i class="fas fa-list"></i>
+                                </div>
+                            </div>
+                            <div id="triageChart" class="chart-area"></div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h4>Patients by <span class="highlight">Interval</span></h4>
+                                <div class="chart-controls">
+                                    <i class="fas fa-circle"></i>
+                                    <i class="fas fa-circle"></i>
+                                    <i class="fas fa-circle"></i>
+                                    <i class="fas fa-bars"></i>
+                                    <i class="fas fa-list"></i>
+                                </div>
+                            </div>
+                            <div id="patientsIntervalChart" class="chart-area"></div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h4>Patients by <span class="highlight">Doctor</span></h4>
+                                <div class="chart-controls">
+                                    <i class="fas fa-circle"></i>
+                                    <i class="fas fa-circle"></i>
+                                    <i class="fas fa-circle"></i>
+                                    <i class="fas fa-bars"></i>
+                                    <i class="fas fa-list"></i>
+                                </div>
+                            </div>
+                            <div id="patientsDoctorChart" class="chart-area"></div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Row: Waiting Status Cards -->
+                    <div class="bottom-section">
+                        <div class="waiting-card triage-card">
+                            <div class="waiting-header">
+                                <i class="fas fa-user-clock"></i>
+                                <span class="waiting-label">For <strong>Triage</strong></span>
+                            </div>
+                            <div class="waiting-body">
+                                <div class="waiting-icon">
+                                    <i class="fas fa-user-injured"></i>
+                                </div>
+                                <div class="waiting-stats">
+                                    <div class="waiting-count">
+                                        <i class="fas fa-users"></i>
+                                        <span id="waitingTriage">18</span>
+                                    </div>
+                                    <div class="waiting-time">
+                                        <i class="fas fa-clock"></i>
+                                        <span class="time-red" id="waitingTriageTime">02:34</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="waiting-footer">
+                                <span>Current</span>
+                                <strong>Waiting Status</strong>
+                            </div>
+                        </div>
+
+                        <div class="waiting-card consultation-card">
+                            <div class="waiting-header">
+                                <i class="fas fa-stethoscope"></i>
+                                <span class="waiting-label">For <strong>Consultation</strong></span>
+                            </div>
+                            <div class="waiting-body">
+                                <div class="waiting-icon">
+                                    <i class="fas fa-procedures"></i>
+                                </div>
+                                <div class="waiting-stats">
+                                    <div class="waiting-count">
+                                        <i class="fas fa-users"></i>
+                                        <span id="waitingConsultation">28</span>
+                                    </div>
+                                    <div class="waiting-time">
+                                        <i class="fas fa-clock"></i>
+                                        <span class="time-green" id="waitingConsultationTime">00:34</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="waiting-footer">
+                                <span>Current</span>
+                                <strong>Waiting Status</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel - Doctor Statistics -->
+                <div class="right-panel">
+                    <div class="doctor-stats-header">
+                        <h3><i class="fas fa-user-md"></i> Doctor Statistics</h3>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="doctorSearch" placeholder="Search here...">
+                        </div>
+                    </div>
+
+                    <div class="doctor-table-wrapper">
+                        <table id="doctorTable" class="table">
+                            <thead>
+                                <tr>
+                                    <th>Doctor</th>
+                                    <th>Patients</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="doctorTableBody">
+                                <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    
+    <!-- ApexCharts -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+
